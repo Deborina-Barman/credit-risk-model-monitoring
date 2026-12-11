@@ -1,0 +1,4 @@
+risk_segment,median_limit_bal,median_age,median_months_delinquent,median_utilisation_sep
+Low,190000.0,34.0,0.0,0.23998695652173913
+Medium,100000.0,34.0,0.0,0.13236
+High,60000.0,34.0,3.0,0.6441985714285714

@@ -1,0 +1,248 @@
+{
+  "run_utc": "2026-12-11T04:30:51+00:00",
+  "data_origin": "holdout_comparison",
+  "labelling": "Partition C is a RANDOM HOLDOUT of the same 2005 snapshot, not a later production period. No chronological or production drift can be inferred.",
+  "model": {
+    "name": "xgb_unw_d3",
+    "version": "1.0"
+  },
+  "n_reference": 6000,
+  "n_monitoring": 6000,
+  "threshold": 0.275302916765213,
+  "overall_status": "AMBER",
+  "pillars": {
+    "inputs": "AMBER",
+    "performance": "GREEN",
+    "predictions": "GREEN"
+  },
+  "baseline_checks": {
+    "reference predictions: 6,000 unique IDs": true,
+    "reference IDs match scorecard provenance hash": true,
+    "reference IDs equal partition B": true,
+    "ROC-AUC recomputed from saved predictions equals scorecard": true,
+    "model artifact SHA-256 equals scorecard": true,
+    "frozen threshold equals scorecard threshold": true,
+    "saved segments consistent with frozen cutoffs": true,
+    "PSI baseline built from the current reference predictions": true
+  },
+  "thresholds_sha256": "fd04acdc91b195605095049f6cc5ef228463f8b115f23ccfb08ad33b540a0a57",
+  "psi_counts": {
+    "GREEN": 28
+  },
+  "max_missing_pp": 0.0,
+  "max_unseen": 0.0003333333333333333,
+  "max_oor": 0.0016666666666666668,
+  "expected_null_psi": 0.003,
+  "reference_metrics": {
+    "roc_auc": 0.7775603601377892,
+    "ks": 0.4199632611850437,
+    "pr_auc": 0.542675962642009,
+    "brier": 0.137253836329324,
+    "precision": 0.513121546961326,
+    "recall": 0.5599095704596835,
+    "specificity": 0.8491333190669805,
+    "f1": 0.5354954954954955,
+    "tp": 743,
+    "fp": 705,
+    "tn": 3968,
+    "fn": 584,
+    "default_rate": 0.22116666666666668,
+    "n_obs": 6000,
+    "mean_predicted": 0.21784518033166667
+  },
+  "monitoring_metrics": {
+    "roc_auc": 0.7886257067529142,
+    "ks": 0.4499935575644917,
+    "pr_auc": 0.5750699542778305,
+    "brier": 0.1317838877439499,
+    "precision": 0.5174917491749175,
+    "recall": 0.5908063300678221,
+    "specificity": 0.8435694414722876,
+    "f1": 0.5517241379310346,
+    "tp": 784,
+    "fp": 731,
+    "tn": 3942,
+    "fn": 543,
+    "default_rate": 0.22116666666666668,
+    "n_obs": 6000,
+    "mean_predicted": 0.22030587494373322
+  },
+  "c_ci": {
+    "roc_auc": [
+      0.7749,
+      0.8028
+    ],
+    "ks": [
+      0.4279,
+      0.4801
+    ]
+  },
+  "exceptions": [
+    {
+      "pillar": "inputs",
+      "indicator": "max_unseen_category_share",
+      "status": "AMBER"
+    }
+  ],
+  "unseen_detail": {
+    "PAY_0": 2,
+    "PAY_2": 1,
+    "PAY_3": 2,
+    "PAY_4": 1,
+    "PAY_5": 1,
+    "PAY_6": 1
+  },
+  "indicators": [
+    {
+      "pillar": "inputs",
+      "indicator": "max_feature_psi (model-used)",
+      "reference": NaN,
+      "monitoring": 0.0038605763093888506,
+      "change": 0.0038605763093888506,
+      "amber": 0.1,
+      "red": 0.25,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "inputs",
+      "indicator": "max_missing_rate_increase_pp",
+      "reference": NaN,
+      "monitoring": 0.0,
+      "change": 0.0,
+      "amber": 1.0,
+      "red": 5.0,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "inputs",
+      "indicator": "max_unseen_category_share",
+      "reference": NaN,
+      "monitoring": 0.0003333333333333333,
+      "change": 0.0003333333333333333,
+      "amber": 0.0001,
+      "red": 0.01,
+      "status": "AMBER"
+    },
+    {
+      "pillar": "inputs",
+      "indicator": "max_out_of_range_share",
+      "reference": NaN,
+      "monitoring": 0.0016666666666666668,
+      "change": 0.0016666666666666668,
+      "amber": 0.01,
+      "red": 0.05,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "predictions",
+      "indicator": "score_psi",
+      "reference": NaN,
+      "monitoring": NaN,
+      "change": 0.0023865268880882786,
+      "amber": 0.1,
+      "red": 0.25,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "predictions",
+      "indicator": "segment_psi",
+      "reference": NaN,
+      "monitoring": NaN,
+      "change": 0.0016466454053473225,
+      "amber": 0.1,
+      "red": 0.25,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "predictions",
+      "indicator": "mean_pd_relative_change",
+      "reference": 0.21784518033166667,
+      "monitoring": 0.22030587494373322,
+      "change": 0.011295611903463605,
+      "amber": 0.1,
+      "red": 0.25,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "predictions",
+      "indicator": "high_risk_share_change_pp",
+      "reference": 0.1865,
+      "monitoring": 0.19616666666666666,
+      "change": 0.9666666666666657,
+      "amber": 2.0,
+      "red": 5.0,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "performance",
+      "indicator": "roc_auc",
+      "reference": 0.7775603601377892,
+      "monitoring": 0.7886257067529142,
+      "change": -0.011065346615125038,
+      "amber": 0.03,
+      "red": 0.05,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "performance",
+      "indicator": "ks",
+      "reference": 0.4199632611850437,
+      "monitoring": 0.4499935575644917,
+      "change": -0.03003029637944804,
+      "amber": 0.04,
+      "red": 0.06,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "performance",
+      "indicator": "pr_auc",
+      "reference": 0.542675962642009,
+      "monitoring": 0.5750699542778305,
+      "change": -0.03239399163582146,
+      "amber": 0.04,
+      "red": 0.06,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "performance",
+      "indicator": "brier",
+      "reference": 0.137253836329324,
+      "monitoring": 0.1317838877439499,
+      "change": -0.0054699485853741125,
+      "amber": 0.01,
+      "red": 0.02,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "performance",
+      "indicator": "precision",
+      "reference": 0.513121546961326,
+      "monitoring": 0.5174917491749175,
+      "change": -0.004370202213591523,
+      "amber": 0.05,
+      "red": 0.1,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "performance",
+      "indicator": "recall",
+      "reference": 0.5599095704596835,
+      "monitoring": 0.5908063300678221,
+      "change": -0.030896759608138646,
+      "amber": 0.05,
+      "red": 0.1,
+      "status": "GREEN"
+    },
+    {
+      "pillar": "performance",
+      "indicator": "default_rate",
+      "reference": 0.22116666666666668,
+      "monitoring": 0.22116666666666668,
+      "change": 0.0,
+      "amber": 2.0,
+      "red": 4.0,
+      "status": "GREEN"
+    }
+  ],
+  "exec_sentence": "1 indicator(s) are AMBER/RED: max_unseen_category_share (AMBER)."
+}

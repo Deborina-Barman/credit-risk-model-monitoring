@@ -1,0 +1,163 @@
+{
+  "scorecard_version": "1.0",
+  "model": {
+    "name": "xgb_unw_d3",
+    "version": "1.0",
+    "type": "XGBoost",
+    "role": "selected",
+    "artifact": "models/xgb_v1.0.joblib",
+    "artifact_sha256": "4de84d266f8379eed10bb999005f18d0ea45d37ca9e64caaafe63f7db8fe596d",
+    "excluded_features": [
+      "SEX",
+      "MARRIAGE"
+    ]
+  },
+  "evaluation": {
+    "dataset": "reference_holdout_B",
+    "partition": "reference",
+    "data_origin": "actual_original",
+    "n_obs": 6000,
+    "n_defaults": 1327,
+    "default_rate": 0.22116666666666668,
+    "evaluation_date_utc": "2026-12-10T15:25:55+00:00"
+  },
+  "ranking": {
+    "roc_auc": 0.7775603601377892,
+    "roc_auc_ci95": [
+      0.7641070304364236,
+      0.791231613728057
+    ],
+    "gini": 0.5551207202755783,
+    "ks": 0.4199632611850437,
+    "ks_ci95": [
+      0.3971141516178975,
+      0.45100396464268133
+    ],
+    "pr_auc": 0.542675962642009,
+    "pr_auc_ci95": [
+      0.5141896658248472,
+      0.5731903222653205
+    ]
+  },
+  "operating_point": {
+    "threshold": 0.275302916765213,
+    "threshold_source": "frozen: F1-optimal on development out-of-fold scores",
+    "precision": 0.513121546961326,
+    "recall": 0.5599095704596835,
+    "f1": 0.5354954954954955,
+    "specificity": 0.8491333190669805,
+    "flagged_share": 0.24133333333333334,
+    "confusion_matrix": {
+      "tp": 743,
+      "fp": 705,
+      "tn": 3968,
+      "fn": 584
+    }
+  },
+  "probability_quality": {
+    "brier": 0.13725383579730988,
+    "mean_predicted": 0.21784517168998718,
+    "observed_rate": 0.22116666666666668,
+    "cal_intercept": -0.037375714629888535,
+    "cal_slope": 0.943838357925415,
+    "ece": 0.017804602334896724,
+    "brier_skill": 0.203179888005934,
+    "note": "Calibration is reported, not assumed; see the evaluation report."
+  },
+  "development_cv_reference": {
+    "basis": "pooled development out-of-fold predictions, same threshold",
+    "roc_auc": 0.7853333831604469,
+    "ks": 0.4288140260792628,
+    "pr_auc": 0.5565094935710363,
+    "brier": 0.13325659492822423,
+    "cal_slope": 0.9793252856960899,
+    "cal_intercept": -0.01933116172078266,
+    "mean_predicted": 0.22083864101710626,
+    "precision": 0.5136272989142477,
+    "recall": 0.5821195379206429,
+    "f1": 0.5457327839905827,
+    "specificity": 0.8434156085033528
+  },
+  "provenance": {
+    "raw_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+    "config_sha256": "0618fbc18379e22f727a1ba17a33b5f7c0eb5a53a65f75fc68016b6f49d52e84",
+    "seed": 42,
+    "bootstrap": {
+      "resamples": 1000,
+      "method": "row bootstrap, percentile 95% CI"
+    },
+    "reference_ids_sha256": "9ae1ab0240855ddaad3737693b9cf35a8bd227d2f403a05666c25d2df0bb1f28",
+    "partition_use_statement": "B is both the final holdout evaluation set and the PSI/baseline reference population (two uses of one partition). No model, feature, threshold or hyperparameter choice used B."
+  },
+  "risk_segments": {
+    "cutoffs": {
+      "low_medium": 0.1459344923496246,
+      "medium_high": 0.33225541710853573
+    },
+    "rule": "50th and 80th percentile of development out-of-fold scores (rank-based tiers)",
+    "table": [
+      {
+        "segment": "Low",
+        "n": 2964,
+        "defaults": 274,
+        "share_of_customers": 0.494,
+        "default_rate": 0.09244264507422402,
+        "share_of_defaults": 0.20648078372268275
+      },
+      {
+        "segment": "Medium",
+        "n": 1917,
+        "defaults": 421,
+        "share_of_customers": 0.3195,
+        "default_rate": 0.21961398017736045,
+        "share_of_defaults": 0.3172569706103994
+      },
+      {
+        "segment": "High",
+        "n": 1119,
+        "defaults": 632,
+        "share_of_customers": 0.1865,
+        "default_rate": 0.5647899910634495,
+        "share_of_defaults": 0.4762622456669179
+      }
+    ]
+  },
+  "diagnostics": {
+    "ks_optimal_threshold_frozen_from_development": {
+      "threshold": 0.2258078455924987,
+      "tp": 819,
+      "fp": 983,
+      "tn": 3690,
+      "fn": 508,
+      "precision": 0.45449500554938954,
+      "recall": 0.6171816126601356,
+      "specificity": 0.7896426278621871,
+      "f1": 0.523489932885906
+    },
+    "ks_optimal_threshold_observed_on_B_informational_only": {
+      "threshold": 0.2492106556892395,
+      "tp": 791,
+      "fp": 823,
+      "tn": 3850,
+      "fn": 536,
+      "precision": 0.49008674101610905,
+      "recall": 0.5960813865862848,
+      "specificity": 0.8238818745987588,
+      "f1": 0.5379122747364843
+    },
+    "paired_difference_vs_comparison_lr": {
+      "d_roc_auc": 0.014533215310710057,
+      "ci": {
+        "mean": 0.014486019462629696,
+        "low": 0.00825838797580646,
+        "high": 0.0207885941005115
+      },
+      "d_ks_ci": {
+        "mean": 0.01955744449620444,
+        "low": 0.006369666952227956,
+        "high": 0.03305616775237096
+      }
+    },
+    "note": "Diagnostics only. No threshold was selected or changed using B."
+  }
+}

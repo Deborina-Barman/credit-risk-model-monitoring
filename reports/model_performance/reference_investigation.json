@@ -1,0 +1,32 @@
+{
+  "default_rate": {
+    "development": 0.2212222222222222,
+    "reference": 0.22116666666666668
+  },
+  "score_quantiles": {
+    "development_oof": [
+      0.0424,
+      0.0836,
+      0.1459,
+      0.2762,
+      0.7095
+    ],
+    "reference": [
+      0.0435,
+      0.0855,
+      0.1473,
+      0.2686,
+      0.7162
+    ]
+  },
+  "mean_pred_vs_observed_B": [
+    0.21784517168998718,
+    0.22116666666666668
+  ],
+  "auc_by_september_status_B": {
+    "PAY_0<=0": 0.6928914583682579,
+    "PAY_0>=1": 0.7212865597952396
+  },
+  "cross_partition_duplicate_rows_in_B": 10,
+  "expected_auc_sd_at_n6000_bootstrap": 0.007196890404127961
+}

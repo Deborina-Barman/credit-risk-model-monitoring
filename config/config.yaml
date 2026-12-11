@@ -1,0 +1,45 @@
+project:
+  seed: 42
+paths:
+  raw_file: "data/raw/default of credit card clients.xls"
+  raw_sha256: "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933"
+  processed_dir: data/processed
+  report_dir: reports/data_quality
+data:
+  header_row: 1            # row 0 holds generic X1..X23/Y labels; real headers are on row 1
+  expected_rows: 30000
+  target_raw: "default payment next month"
+  target: default_next_month
+columns:
+  id: ID
+  limit: LIMIT_BAL
+  demographic: [SEX, EDUCATION, MARRIAGE, AGE]
+  pay: [PAY_0, PAY_2, PAY_3, PAY_4, PAY_5, PAY_6]       # PAY_0 = Sep 2005 ... PAY_6 = Apr 2005
+  bill: [BILL_AMT1, BILL_AMT2, BILL_AMT3, BILL_AMT4, BILL_AMT5, BILL_AMT6]
+  pay_amt: [PAY_AMT1, PAY_AMT2, PAY_AMT3, PAY_AMT4, PAY_AMT5, PAY_AMT6]
+split:                    # partitions: development (A), reference (B), monitoring (C)
+  development: 0.6
+  reference: 0.2
+  monitoring: 0.2
+validation:
+  age_range: [18, 100]
+  outlier_iqr_multiplier: 3.0
+categories:
+  documented:             # per UCI page
+    SEX: [1, 2]
+    EDUCATION: [1, 2, 3, 4]
+    MARRIAGE: [1, 2, 3]
+    PAY: [-1, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  assumed_pay_codes: [-2, 0]   # NOT documented by UCI; common-convention interpretation only
+  groupings:              # alternatives compared on development partition only
+    EDUCATION:
+      raw: {}
+      merge_to_others: {0: 4, 5: 4, 6: 4}
+      separate_undocumented: {5: 0, 6: 0}
+    MARRIAGE:
+      raw: {}
+      merge_to_others: {0: 3}
+  selected: {EDUCATION: merge_to_others, MARRIAGE: raw}   # MARRIAGE: evidence contradicts pre-registered merge (see report)
+model:                    # used from Stage 5
+  excluded_features: [SEX, MARRIAGE]
+  subgroup_columns: [SEX, MARRIAGE, AGE]

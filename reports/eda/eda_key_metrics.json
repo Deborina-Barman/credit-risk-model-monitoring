@@ -1,0 +1,379 @@
+{
+  "dev_rows": 18000,
+  "dev_defaults": 3982,
+  "dev_default_rate": 0.2212222222222222,
+  "majority_baseline_accuracy": 0.7787777777777778,
+  "full_rows": 30000,
+  "full_default_rate": 0.2212,
+  "limit_desc": {
+    "count": 18000.0,
+    "mean": 167731.0,
+    "std": 129768.0,
+    "min": 10000.0,
+    "25%": 50000.0,
+    "50%": 140000.0,
+    "75%": 240000.0,
+    "max": 1000000.0
+  },
+  "limit_quintiles": [
+    {
+      "segment": "(9999.999, 50000.0]",
+      "n": 4585,
+      "default_rate": 0.3215
+    },
+    {
+      "segment": "(50000.0, 100000.0]",
+      "n": 2885,
+      "default_rate": 0.2572
+    },
+    {
+      "segment": "(100000.0, 180000.0]",
+      "n": 3658,
+      "default_rate": 0.196
+    },
+    {
+      "segment": "(180000.0, 270000.0]",
+      "n": 3319,
+      "default_rate": 0.1729
+    },
+    {
+      "segment": "(270000.0, 1000000.0]",
+      "n": 3553,
+      "default_rate": 0.1337
+    }
+  ],
+  "age_desc": {
+    "count": 18000.0,
+    "mean": 35.4,
+    "std": 9.2,
+    "min": 21.0,
+    "25%": 28.0,
+    "50%": 34.0,
+    "75%": 41.0,
+    "max": 75.0
+  },
+  "age_segments": [
+    {
+      "segment": "21-25",
+      "n": 2318,
+      "default_rate": 0.2752
+    },
+    {
+      "segment": "26-30",
+      "n": 4304,
+      "default_rate": 0.1982
+    },
+    {
+      "segment": "31-35",
+      "n": 3540,
+      "default_rate": 0.2017
+    },
+    {
+      "segment": "36-40",
+      "n": 2911,
+      "default_rate": 0.214
+    },
+    {
+      "segment": "41-50",
+      "n": 3586,
+      "default_rate": 0.2278
+    },
+    {
+      "segment": "51-60",
+      "n": 1196,
+      "default_rate": 0.2508
+    },
+    {
+      "segment": "61+",
+      "n": 145,
+      "default_rate": 0.2552
+    }
+  ],
+  "pay0_rates": [
+    {
+      "segment": "-2",
+      "n": 1666,
+      "default_rate": 0.1206
+    },
+    {
+      "segment": "-1",
+      "n": 3383,
+      "default_rate": 0.1694
+    },
+    {
+      "segment": "0",
+      "n": 8805,
+      "default_rate": 0.1277
+    },
+    {
+      "segment": "1",
+      "n": 2245,
+      "default_rate": 0.335
+    },
+    {
+      "segment": "2",
+      "n": 1635,
+      "default_rate": 0.6966
+    },
+    {
+      "segment": "3+",
+      "n": 266,
+      "default_rate": 0.7256
+    }
+  ],
+  "months_delinq": [
+    {
+      "segment": 0,
+      "n": 11902,
+      "default_rate": 0.1144
+    },
+    {
+      "segment": 1,
+      "n": 2657,
+      "default_rate": 0.2992
+    },
+    {
+      "segment": 2,
+      "n": 1167,
+      "default_rate": 0.3993
+    },
+    {
+      "segment": 3,
+      "n": 719,
+      "default_rate": 0.4979
+    },
+    {
+      "segment": 4,
+      "n": 573,
+      "default_rate": 0.5742
+    },
+    {
+      "segment": 5,
+      "n": 169,
+      "default_rate": 0.6213
+    },
+    {
+      "segment": 6,
+      "n": 813,
+      "default_rate": 0.6986
+    }
+  ],
+  "amount_quantiles": {
+    "BILL_AMT1": {
+      "0.5": 22344.5,
+      "0.99": 352736.3
+    },
+    "PAY_AMT1": {
+      "0.5": 2138.5,
+      "0.99": 68000.1
+    }
+  },
+  "median_by_class": {
+    "BILL_AMT1": {
+      "0": 22730.5,
+      "1": 21014.0
+    },
+    "PAY_AMT1": {
+      "0": 2500.0,
+      "1": 1652.0
+    }
+  },
+  "zero_payment_share_by_class": {
+    "0": 0.1442,
+    "1": 0.2785
+  },
+  "utilisation": [
+    {
+      "segment": "<=0",
+      "n": 1548,
+      "default_rate": 0.2371
+    },
+    {
+      "segment": "0-25%",
+      "n": 6837,
+      "default_rate": 0.1654
+    },
+    {
+      "segment": "25-50%",
+      "n": 2156,
+      "default_rate": 0.2259
+    },
+    {
+      "segment": "50-75%",
+      "n": 2179,
+      "default_rate": 0.2561
+    },
+    {
+      "segment": "75-100%",
+      "n": 4011,
+      "default_rate": 0.2623
+    },
+    {
+      "segment": ">100%",
+      "n": 1269,
+      "default_rate": 0.305
+    }
+  ],
+  "payment_ratio": [
+    {
+      "segment": "pays 0",
+      "n": 2090,
+      "default_rate": 0.3962
+    },
+    {
+      "segment": "0-5%",
+      "n": 4954,
+      "default_rate": 0.192
+    },
+    {
+      "segment": "5-20%",
+      "n": 4742,
+      "default_rate": 0.2294
+    },
+    {
+      "segment": "20-50%",
+      "n": 1424,
+      "default_rate": 0.1882
+    },
+    {
+      "segment": "50-100%",
+      "n": 1291,
+      "default_rate": 0.1642
+    },
+    {
+      "segment": ">100%",
+      "n": 1951,
+      "default_rate": 0.1374
+    }
+  ],
+  "over_limit": {
+    "n": 1269,
+    "share": 0.0705,
+    "default_rate": 0.3049645390070922
+  },
+  "negative_bill": {
+    "n": 354,
+    "share": 0.019666666666666666,
+    "default_rate": 0.1638418079096045
+  },
+  "bill_corr_with_sep": {
+    "BILL_AMT1": 1.0,
+    "BILL_AMT2": 0.91,
+    "BILL_AMT3": 0.86,
+    "BILL_AMT4": 0.81,
+    "BILL_AMT5": 0.77,
+    "BILL_AMT6": 0.73
+  },
+  "pay_status_corr": {
+    "PAY_0~PAY_2": 0.63,
+    "PAY_2~PAY_3": 0.8
+  },
+  "bill1_limit_corr": 0.05,
+  "univariate_auc": {
+    "N_MONTHS_DELINQ": 0.731,
+    "MAX_DELAY": 0.715,
+    "PAY_0": 0.694,
+    "PAY_2": 0.644,
+    "PAY_3": 0.631,
+    "LIMIT_BAL": 0.621,
+    "PAY_4": 0.618,
+    "PAY_AMT1": 0.611,
+    "PAY_5": 0.605,
+    "PAY_AMT2": 0.603,
+    "PAY_6": 0.597,
+    "PAY_AMT3": 0.594,
+    "PAY_AMT4": 0.584,
+    "PAY_AMT6": 0.581,
+    "PAY_AMT5": 0.578,
+    "UTIL_SEP": 0.558,
+    "BILL_AMT1": 0.512,
+    "BILL_AMT6": 0.506,
+    "BILL_AMT2": 0.506,
+    "BILL_AMT3": 0.504,
+    "BILL_AMT4": 0.501,
+    "AGE": 0.501,
+    "BILL_AMT5": 0.5
+  },
+  "subgroups": [
+    {
+      "variable": "SEX",
+      "segment": 1,
+      "n": 7179,
+      "default_rate": 0.2442,
+      "ci_low": 0.2344,
+      "ci_high": 0.2543
+    },
+    {
+      "variable": "SEX",
+      "segment": 2,
+      "n": 10821,
+      "default_rate": 0.206,
+      "ci_low": 0.1985,
+      "ci_high": 0.2137
+    },
+    {
+      "variable": "EDUCATION (grouped)",
+      "segment": 1,
+      "n": 6338,
+      "default_rate": 0.1936,
+      "ci_low": 0.1841,
+      "ci_high": 0.2035
+    },
+    {
+      "variable": "EDUCATION (grouped)",
+      "segment": 2,
+      "n": 8438,
+      "default_rate": 0.2394,
+      "ci_low": 0.2304,
+      "ci_high": 0.2486
+    },
+    {
+      "variable": "EDUCATION (grouped)",
+      "segment": 3,
+      "n": 2928,
+      "default_rate": 0.2449,
+      "ci_low": 0.2296,
+      "ci_high": 0.2608
+    },
+    {
+      "variable": "EDUCATION (grouped)",
+      "segment": 4,
+      "n": 296,
+      "default_rate": 0.0608,
+      "ci_low": 0.0388,
+      "ci_high": 0.0941
+    },
+    {
+      "variable": "MARRIAGE",
+      "segment": 0,
+      "n": 37,
+      "default_rate": 0.1081,
+      "ci_low": 0.0429,
+      "ci_high": 0.2471
+    },
+    {
+      "variable": "MARRIAGE",
+      "segment": 1,
+      "n": 8173,
+      "default_rate": 0.2337,
+      "ci_low": 0.2246,
+      "ci_high": 0.243
+    },
+    {
+      "variable": "MARRIAGE",
+      "segment": 2,
+      "n": 9594,
+      "default_rate": 0.2097,
+      "ci_low": 0.2017,
+      "ci_high": 0.218
+    },
+    {
+      "variable": "MARRIAGE",
+      "segment": 3,
+      "n": 196,
+      "default_rate": 0.2857,
+      "ci_low": 0.2271,
+      "ci_high": 0.3526
+    }
+  ]
+}

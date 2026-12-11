@@ -1,0 +1,518 @@
+{
+  "raw_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "seed": 42,
+  "validation": {
+    "schema": {
+      "check": "schema",
+      "status": "PASS",
+      "details": "30000 rows x 25 cols; missing=[], unexpected=[], non-numeric=[]",
+      "n_rows": 30000,
+      "n_cols": 25
+    },
+    "missing_values": {
+      "check": "missing_values",
+      "status": "PASS",
+      "details": "0 missing cells",
+      "missing_by_column": {}
+    },
+    "duplicates": {
+      "check": "duplicates",
+      "status": "WARN",
+      "details": "dup IDs=0, fully duplicated rows=0, feature-identical extra rows=56 (108 rows involved)",
+      "duplicate_ids": 0,
+      "full_row_duplicates": 0,
+      "feature_identical_extra_rows": 56,
+      "feature_identical_rows_involved": 108
+    },
+    "target": {
+      "check": "target",
+      "status": "PASS",
+      "details": "values=[0, 1], default rate=0.2212",
+      "counts": {
+        "0": 23364,
+        "1": 6636
+      },
+      "default_rate": 0.2212,
+      "imbalance_ratio": 3.5207956600361663
+    },
+    "numeric_ranges": {
+      "check": "numeric_ranges",
+      "status": "PASS",
+      "details": "0 rule violations",
+      "by_column": {
+        "LIMIT_BAL": {
+          "min": 1,
+          "max": null,
+          "observed_min": 10000.0,
+          "observed_max": 1000000.0,
+          "violations": 0
+        },
+        "AGE": {
+          "min": 18,
+          "max": 100,
+          "observed_min": 21.0,
+          "observed_max": 79.0,
+          "violations": 0
+        },
+        "PAY_AMT1": {
+          "min": 0,
+          "max": null,
+          "observed_min": 0.0,
+          "observed_max": 873552.0,
+          "violations": 0
+        },
+        "PAY_AMT2": {
+          "min": 0,
+          "max": null,
+          "observed_min": 0.0,
+          "observed_max": 1684259.0,
+          "violations": 0
+        },
+        "PAY_AMT3": {
+          "min": 0,
+          "max": null,
+          "observed_min": 0.0,
+          "observed_max": 896040.0,
+          "violations": 0
+        },
+        "PAY_AMT4": {
+          "min": 0,
+          "max": null,
+          "observed_min": 0.0,
+          "observed_max": 621000.0,
+          "violations": 0
+        },
+        "PAY_AMT5": {
+          "min": 0,
+          "max": null,
+          "observed_min": 0.0,
+          "observed_max": 426529.0,
+          "violations": 0
+        },
+        "PAY_AMT6": {
+          "min": 0,
+          "max": null,
+          "observed_min": 0.0,
+          "observed_max": 528666.0,
+          "violations": 0
+        }
+      }
+    },
+    "categorical_values": {
+      "check": "categorical_values",
+      "status": "WARN",
+      "details": "8 variable groups contain undocumented codes",
+      "by_column": {
+        "SEX": {
+          "documented_codes": [
+            1,
+            2
+          ],
+          "undocumented_observed": {},
+          "assumed_interpretation_codes": [],
+          "documented_codes_absent": []
+        },
+        "EDUCATION": {
+          "documented_codes": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "undocumented_observed": {
+            "0": 14,
+            "5": 280,
+            "6": 51
+          },
+          "assumed_interpretation_codes": [],
+          "documented_codes_absent": []
+        },
+        "MARRIAGE": {
+          "documented_codes": [
+            1,
+            2,
+            3
+          ],
+          "undocumented_observed": {
+            "0": 54
+          },
+          "assumed_interpretation_codes": [],
+          "documented_codes_absent": []
+        },
+        "PAY_0": {
+          "documented_codes": [
+            -1,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "undocumented_observed": {
+            "-2": 2759,
+            "0": 14737
+          },
+          "assumed_interpretation_codes": [
+            -2,
+            0
+          ],
+          "documented_codes_absent": [
+            9
+          ]
+        },
+        "PAY_2": {
+          "documented_codes": [
+            -1,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "undocumented_observed": {
+            "-2": 3782,
+            "0": 15730
+          },
+          "assumed_interpretation_codes": [
+            -2,
+            0
+          ],
+          "documented_codes_absent": [
+            9
+          ]
+        },
+        "PAY_3": {
+          "documented_codes": [
+            -1,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "undocumented_observed": {
+            "-2": 4085,
+            "0": 15764
+          },
+          "assumed_interpretation_codes": [
+            -2,
+            0
+          ],
+          "documented_codes_absent": [
+            9
+          ]
+        },
+        "PAY_4": {
+          "documented_codes": [
+            -1,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "undocumented_observed": {
+            "-2": 4348,
+            "0": 16455
+          },
+          "assumed_interpretation_codes": [
+            -2,
+            0
+          ],
+          "documented_codes_absent": [
+            9
+          ]
+        },
+        "PAY_5": {
+          "documented_codes": [
+            -1,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "undocumented_observed": {
+            "-2": 4546,
+            "0": 16947
+          },
+          "assumed_interpretation_codes": [
+            -2,
+            0
+          ],
+          "documented_codes_absent": [
+            1,
+            9
+          ]
+        },
+        "PAY_6": {
+          "documented_codes": [
+            -1,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "undocumented_observed": {
+            "-2": 4895,
+            "0": 16286
+          },
+          "assumed_interpretation_codes": [
+            -2,
+            0
+          ],
+          "documented_codes_absent": [
+            1,
+            9
+          ]
+        }
+      }
+    },
+    "outliers": {
+      "check": "outliers",
+      "status": "INFO",
+      "details": "Tukey fences at 3.0x IQR; descriptive only",
+      "by_column": {
+        "LIMIT_BAL": {
+          "lower_fence": -520000.0,
+          "upper_fence": 810000.0,
+          "n_below": 0,
+          "n_above": 1,
+          "p99_9": 700000.0,
+          "max": 1000000.0
+        },
+        "BILL_AMT1": {
+          "lower_fence": -187038.0,
+          "upper_fence": 257687.75,
+          "n_below": 0,
+          "n_above": 786,
+          "p99_9": 519901.55200000014,
+          "max": 964511.0
+        },
+        "BILL_AMT2": {
+          "lower_fence": -180079.75,
+          "upper_fence": 247070.75,
+          "n_below": 0,
+          "n_above": 791,
+          "p99_9": 509230.2410000003,
+          "max": 983931.0
+        },
+        "BILL_AMT3": {
+          "lower_fence": -169829.25,
+          "upper_fence": 232660.25,
+          "n_below": 0,
+          "n_above": 858,
+          "p99_9": 491956.76200000016,
+          "max": 1664089.0
+        },
+        "BILL_AMT4": {
+          "lower_fence": -154211.0,
+          "upper_fence": 211043.75,
+          "n_below": 1,
+          "n_above": 899,
+          "p99_9": 479800.178,
+          "max": 891586.0
+        },
+        "BILL_AMT5": {
+          "lower_fence": -143519.5,
+          "upper_fence": 195473.0,
+          "n_below": 0,
+          "n_above": 949,
+          "p99_9": 454852.7950000016,
+          "max": 927171.0
+        },
+        "BILL_AMT6": {
+          "lower_fence": -142570.75,
+          "upper_fence": 193025.0,
+          "n_below": 3,
+          "n_above": 927,
+          "p99_9": 447544.4830000003,
+          "max": 961664.0
+        },
+        "PAY_AMT1": {
+          "lower_fence": -11018.0,
+          "upper_fence": 17024.0,
+          "n_below": 0,
+          "n_above": 1629,
+          "p99_9": 231788.76900000015,
+          "max": 873552.0
+        },
+        "PAY_AMT2": {
+          "lower_fence": -11668.0,
+          "upper_fence": 17501.0,
+          "n_below": 0,
+          "n_above": 1638,
+          "p99_9": 263113.11300000147,
+          "max": 1684259.0
+        },
+        "PAY_AMT3": {
+          "lower_fence": -11955.0,
+          "upper_fence": 16850.0,
+          "n_below": 0,
+          "n_above": 1560,
+          "p99_9": 217035.9650000002,
+          "max": 896040.0
+        },
+        "PAY_AMT4": {
+          "lower_fence": -10855.75,
+          "upper_fence": 15165.0,
+          "n_below": 0,
+          "n_above": 1583,
+          "p99_9": 200396.60500000033,
+          "max": 621000.0
+        },
+        "PAY_AMT5": {
+          "lower_fence": -11084.5,
+          "upper_fence": 15368.5,
+          "n_below": 0,
+          "n_above": 1544,
+          "p99_9": 202319.68300000054,
+          "max": 426529.0
+        },
+        "PAY_AMT6": {
+          "lower_fence": -11529.0,
+          "upper_fence": 15646.75,
+          "n_below": 0,
+          "n_above": 1639,
+          "p99_9": 220076.29500000007,
+          "max": 528666.0
+        }
+      }
+    },
+    "domain_consistency": {
+      "check": "domain_consistency",
+      "status": "INFO",
+      "details": "negative bills and bills above limit are kept",
+      "negative_bills": {
+        "BILL_AMT1": 590,
+        "BILL_AMT2": 669,
+        "BILL_AMT3": 655,
+        "BILL_AMT4": 675,
+        "BILL_AMT5": 655,
+        "BILL_AMT6": 688
+      },
+      "bills_above_limit": {
+        "BILL_AMT1": 2115,
+        "BILL_AMT2": 1940,
+        "BILL_AMT3": 1583,
+        "BILL_AMT4": 1018,
+        "BILL_AMT5": 820,
+        "BILL_AMT6": 798
+      }
+    }
+  },
+  "duplicates": {
+    "n_groups": 52,
+    "rows_in_groups": 108,
+    "groups_spanning_partitions": 27,
+    "groups_with_conflicting_labels": 21,
+    "group_size_distribution": {
+      "2": 48,
+      "3": 4
+    },
+    "evaluation_exposure": {
+      "reference": {
+        "rows": 6000,
+        "rows_with_twin_in_development": 10,
+        "of_which_same_label": 6,
+        "share_of_partition": 0.0016666666666666668
+      },
+      "monitoring": {
+        "rows": 6000,
+        "rows_with_twin_in_development": 13,
+        "of_which_same_label": 9,
+        "share_of_partition": 0.0021666666666666666
+      }
+    }
+  },
+  "duplicate_impact": "Impact: 23 of 12000 evaluation rows (0.192%) have a feature-identical twin in the development partition. Even if the model memorised every such row perfectly, the effect on any aggregate metric is limited to roughly this share of rows (negligible; 21 of 52 duplicate groups also carry conflicting labels, so memorisation would not even help); rows are retained and the exposure is documented. Metrics could be re-checked excluding these rows in Stage 5.",
+  "cleaning_log": [
+    {
+      "action": "rename_target",
+      "column": "default payment next month",
+      "new_name": "default_next_month",
+      "rows_affected": 0,
+      "reason": "Shorter identifier; values unchanged."
+    },
+    {
+      "action": "add_grouped_column",
+      "column": "EDUCATION_GRP",
+      "original_preserved": "EDUCATION",
+      "grouping": "merge_to_others",
+      "mapping": {
+        "0": 4,
+        "5": 4,
+        "6": 4
+      },
+      "rows_affected": 345,
+      "reason": "Undocumented codes grouped in a NEW column; chosen after comparison on the development partition only (see category_sensitivity)."
+    },
+    {
+      "action": "add_grouped_column",
+      "column": "MARRIAGE_GRP",
+      "original_preserved": "MARRIAGE",
+      "grouping": "raw",
+      "mapping": {},
+      "rows_affected": 54,
+      "reason": "Undocumented codes grouped in a NEW column; chosen after comparison on the development partition only (see category_sensitivity)."
+    },
+    {
+      "action": "no_change",
+      "columns": "PAY_*, BILL_AMT*, PAY_AMT*, LIMIT_BAL, AGE",
+      "rows_affected": 0,
+      "reason": "Undocumented PAY codes (-2, 0), negative bills, over-limit bills and large amounts are plausible and are kept unchanged; scaling/capping is deferred to the modelling pipeline (fitted on development data only)."
+    },
+    {
+      "action": "no_rows_removed",
+      "rows_affected": 0,
+      "reason": "Feature-identical records (56 extra rows, 108 involved) are kept; exposure documented in the duplicate investigation."
+    }
+  ],
+  "partitions": {
+    "development": {
+      "rows": 18000,
+      "defaults": 3982,
+      "default_rate": 0.2212222222222222
+    },
+    "monitoring": {
+      "rows": 6000,
+      "defaults": 1327,
+      "default_rate": 0.22116666666666668
+    },
+    "reference": {
+      "rows": 6000,
+      "defaults": 1327,
+      "default_rate": 0.22116666666666668
+    }
+  },
+  "category_decision": "Selected groupings: {'EDUCATION': 'merge_to_others', 'MARRIAGE': 'raw'}. Evidence:\n\n| column    | grouping              |   n_levels |   min_level_n |   mutual_info_bits | level_default_rates                                                       |   info_loss_vs_raw_pct |\n|:----------|:----------------------|-----------:|--------------:|-------------------:|:--------------------------------------------------------------------------|-----------------------:|\n| EDUCATION | raw                   |          7 |            12 |        0.00463832  | {0: 0.0, 1: 0.1936, 2: 0.2394, 3: 0.2449, 4: 0.0417, 5: 0.0608, 6: 0.129} |                0       |\n| EDUCATION | merge_to_others       |          4 |           296 |        0.00447929  | {1: 0.1936, 2: 0.2394, 3: 0.2449, 4: 0.0608}                              |                3.42843 |\n| EDUCATION | separate_undocumented |          5 |            72 |        0.00450576  | {0: 0.067, 1: 0.1936, 2: 0.2394, 3: 0.2449, 4: 0.0417}                    |                2.85791 |\n| MARRIAGE  | raw                   |          4 |            37 |        0.000898693 | {0: 0.1081, 1: 0.2337, 2: 0.2097, 3: 0.2857}                              |                0       |\n| MARRIAGE  | merge_to_others       |          3 |           233 |        0.00066009  | {1: 0.2337, 2: 0.2097, 3: 0.2575}                                         |               26.55    |\n\nPooled undocumented vs reference code (Fisher exact):\n\n| column    | pooled_codes   |   reference_code |   pooled_n |   pooled_rate |   reference_n |   reference_rate |   fisher_p |\n|:----------|:---------------|-----------------:|-----------:|--------------:|--------------:|-----------------:|-----------:|\n| EDUCATION | [0, 5, 6]      |                4 |        224 |     0.0669643 |            72 |        0.0416667 |  0.576619  |\n| MARRIAGE  | [0]            |                3 |         37 |     0.108108  |           196 |        0.285714  |  0.0240334 |",
+  "clean_shape": [
+    30000,
+    29
+  ]
+}

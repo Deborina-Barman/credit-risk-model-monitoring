@@ -1,0 +1,92 @@
+{
+  "scorecard_version": "1.0",
+  "model": {
+    "name": "lr_cat_unw_C0.1",
+    "version": "1.0",
+    "type": "Logistic Regression",
+    "role": "comparison",
+    "artifact": "models/lr_v1.0.joblib",
+    "artifact_sha256": "5d871a5a157ccb5626c747f2968cca9cd0ae84303912d66def6076db325fcad0",
+    "excluded_features": [
+      "SEX",
+      "MARRIAGE"
+    ]
+  },
+  "evaluation": {
+    "dataset": "reference_holdout_B",
+    "partition": "reference",
+    "data_origin": "actual_original",
+    "n_obs": 6000,
+    "n_defaults": 1327,
+    "default_rate": 0.22116666666666668,
+    "evaluation_date_utc": "2026-12-10T15:25:55+00:00"
+  },
+  "ranking": {
+    "roc_auc": 0.7630271448270791,
+    "roc_auc_ci95": [
+      0.7486332431412626,
+      0.7785202370704268
+    ],
+    "gini": 0.5260542896541582,
+    "ks": 0.3989786602991645,
+    "ks_ci95": [
+      0.3779558526131106,
+      0.43076136535476023
+    ],
+    "pr_auc": 0.519894743625708,
+    "pr_auc_ci95": [
+      0.49297353554275763,
+      0.551513785991328
+    ]
+  },
+  "operating_point": {
+    "threshold": 0.2970296560497058,
+    "threshold_source": "frozen: F1-optimal on development out-of-fold scores of this model",
+    "precision": 0.5454545454545454,
+    "recall": 0.49736247174076864,
+    "f1": 0.520299566417028,
+    "specificity": 0.8823025893430344,
+    "flagged_share": 0.20166666666666666,
+    "confusion_matrix": {
+      "tp": 660,
+      "fp": 550,
+      "tn": 4123,
+      "fn": 667
+    }
+  },
+  "probability_quality": {
+    "brier": 0.13953085083042804,
+    "mean_predicted": 0.21788830496568942,
+    "observed_rate": 0.22116666666666668,
+    "cal_intercept": -0.06146866236996736,
+    "cal_slope": 0.9260509211402803,
+    "ece": 0.019317924100393614,
+    "brier_skill": 0.1899607938861837,
+    "note": "Calibration is reported, not assumed; see the evaluation report."
+  },
+  "development_cv_reference": {
+    "basis": "pooled development out-of-fold predictions, same threshold",
+    "roc_auc": 0.7802663885042973,
+    "ks": 0.42172218986007726,
+    "pr_auc": 0.5501524074626156,
+    "brier": 0.13458490458558187,
+    "cal_slope": 0.994863402977904,
+    "cal_intercept": -0.0061139526141492945,
+    "mean_predicted": 0.22126942676789477,
+    "precision": 0.5521265560165975,
+    "recall": 0.5346559517830236,
+    "f1": 0.543250829293187,
+    "specificity": 0.8768012555286061
+  },
+  "provenance": {
+    "raw_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+    "config_sha256": "0618fbc18379e22f727a1ba17a33b5f7c0eb5a53a65f75fc68016b6f49d52e84",
+    "seed": 42,
+    "bootstrap": {
+      "resamples": 1000,
+      "method": "row bootstrap, percentile 95% CI"
+    },
+    "reference_ids_sha256": "9ae1ab0240855ddaad3737693b9cf35a8bd227d2f403a05666c25d2df0bb1f28",
+    "partition_use_statement": "B is both the final holdout evaluation set and the PSI/baseline reference population (two uses of one partition). No model, feature, threshold or hyperparameter choice used B."
+  }
+}

@@ -1,0 +1,763 @@
+{
+ "data_basis": "2005 UCI Default of Credit Card Clients (Taiwan); not production data",
+ "populations": {
+  "descriptive_all_customers": 30000,
+  "model_based_scored_customers": 12000
+ },
+ "predicted_vs_actual_note": "predicted_* and risk_segment are model outputs; default / actual_default_rate are observed outcomes",
+ "no_loss_or_exposure_estimates": true,
+ "model": {
+  "model": "xgb_unw_d3",
+  "version": "1.0",
+  "cutoffs": {
+   "low_medium": 0.1459344923496246,
+   "medium_high": 0.33225541710853573
+  }
+ },
+ "sources": {
+  "clean_dataset_sha256": "8117bdfb1470da486751f5e83b0f473df9f1dbf58beca39381c18f9024a1ff89",
+  "reference_scored_sha256": "3306cd7df9ba6f1efcee56f5a4000da7b387f9eaab6863fe176b997a57f376d1",
+  "monitoring_scored_sha256": "92eca753c6b736dceba2a993e8c7788b115c775d67d5ad9a8814c359d29bc936",
+  "model_name": "xgb_unw_d3"
+ },
+ "validation": [
+  {
+   "check": "customers: no duplicate IDs",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "scores: no duplicate (ID, model, version)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "scores: every ID exists in customers",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "scores: only reference/monitoring partitions and matching customer partition",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "scores: probabilities within [0, 1]",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "customers: target is binary and non-null",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "customers: expected row count",
+   "passed": true,
+   "detail": "30000 vs 30000"
+  },
+  {
+   "check": "scores: expected row count",
+   "passed": true,
+   "detail": "12000 vs 12000"
+  },
+  {
+   "check": "scores: segments consistent with frozen cutoffs",
+   "passed": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "check": "monitoring_indicators: not empty",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "scored files' actual_default equals customers.default_next_month",
+   "passed": true,
+   "detail": "12000 rows"
+  },
+  {
+   "check": "customers default count equals source CSV",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "tables": {
+  "q01_total_customers": [
+   {
+    "total_customers": 30000
+   }
+  ],
+  "q02_total_defaults": [
+   {
+    "total_defaults": 6636
+   }
+  ],
+  "q03_overall_default_rate": [
+   {
+    "default_rate": 0.2212
+   }
+  ],
+  "q04_default_by_limit_segment": [
+   {
+    "limit_segment": "<=50k",
+    "customers": 7676,
+    "defaults": 2440,
+    "default_rate": 0.317874,
+    "avg_limit": 35204.794164,
+    "default_rate_ci_low": 0.30755,
+    "default_rate_ci_high": 0.32838
+   },
+   {
+    "limit_segment": "50-100k",
+    "customers": 4822,
+    "defaults": 1244,
+    "default_rate": 0.257984,
+    "avg_limit": 80759.021153,
+    "default_rate_ci_low": 0.245831,
+    "default_rate_ci_high": 0.270523
+   },
+   {
+    "limit_segment": "100-180k",
+    "customers": 6123,
+    "defaults": 1216,
+    "default_rate": 0.198595,
+    "avg_limit": 146743.426425,
+    "default_rate_ci_low": 0.188793,
+    "default_rate_ci_high": 0.208776
+   },
+   {
+    "limit_segment": "180-270k",
+    "customers": 5421,
+    "defaults": 914,
+    "default_rate": 0.168604,
+    "avg_limit": 223368.382217,
+    "default_rate_ci_low": 0.158872,
+    "default_rate_ci_high": 0.178804
+   },
+   {
+    "limit_segment": ">270k",
+    "customers": 5958,
+    "defaults": 822,
+    "default_rate": 0.137966,
+    "avg_limit": 378564.56529,
+    "default_rate_ci_low": 0.129442,
+    "default_rate_ci_high": 0.146956
+   }
+  ],
+  "q05_default_by_age_group": [
+   {
+    "age_group": "21-25",
+    "customers": 3871,
+    "defaults": 1032,
+    "default_rate": 0.266598,
+    "default_rate_ci_low": 0.252904,
+    "default_rate_ci_high": 0.280754
+   },
+   {
+    "age_group": "26-30",
+    "customers": 7142,
+    "defaults": 1439,
+    "default_rate": 0.201484,
+    "default_rate_ci_low": 0.192343,
+    "default_rate_ci_high": 0.210946
+   },
+   {
+    "age_group": "31-35",
+    "customers": 5796,
+    "defaults": 1126,
+    "default_rate": 0.194272,
+    "default_rate_ci_low": 0.18429,
+    "default_rate_ci_high": 0.204659
+   },
+   {
+    "age_group": "36-40",
+    "customers": 4917,
+    "defaults": 1063,
+    "default_rate": 0.216189,
+    "default_rate_ci_low": 0.204907,
+    "default_rate_ci_high": 0.227914
+   },
+   {
+    "age_group": "41-50",
+    "customers": 6005,
+    "defaults": 1399,
+    "default_rate": 0.232973,
+    "default_rate_ci_low": 0.222453,
+    "default_rate_ci_high": 0.243833
+   },
+   {
+    "age_group": "51-60",
+    "customers": 1997,
+    "defaults": 504,
+    "default_rate": 0.252379,
+    "default_rate_ci_low": 0.233815,
+    "default_rate_ci_high": 0.271893
+   },
+   {
+    "age_group": "61+",
+    "customers": 272,
+    "defaults": 73,
+    "default_rate": 0.268382,
+    "default_rate_ci_low": 0.219215,
+    "default_rate_ci_high": 0.324001
+   }
+  ],
+  "q06_default_by_repayment_status": [
+   {
+    "september_status": "-2",
+    "customers": 2759,
+    "defaults": 365,
+    "default_rate": 0.132294,
+    "default_rate_ci_low": 0.120161,
+    "default_rate_ci_high": 0.14545
+   },
+   {
+    "september_status": "-1",
+    "customers": 5686,
+    "defaults": 954,
+    "default_rate": 0.167781,
+    "default_rate_ci_low": 0.158293,
+    "default_rate_ci_high": 0.177717
+   },
+   {
+    "september_status": "0",
+    "customers": 14737,
+    "defaults": 1888,
+    "default_rate": 0.128113,
+    "default_rate_ci_low": 0.122814,
+    "default_rate_ci_high": 0.133606
+   },
+   {
+    "september_status": "1",
+    "customers": 3688,
+    "defaults": 1252,
+    "default_rate": 0.339479,
+    "default_rate_ci_low": 0.32437,
+    "default_rate_ci_high": 0.354922
+   },
+   {
+    "september_status": "2",
+    "customers": 2667,
+    "defaults": 1844,
+    "default_rate": 0.691414,
+    "default_rate_ci_low": 0.673618,
+    "default_rate_ci_high": 0.708659
+   },
+   {
+    "september_status": "3+",
+    "customers": 463,
+    "defaults": 333,
+    "default_rate": 0.719222,
+    "default_rate_ci_low": 0.676614,
+    "default_rate_ci_high": 0.758223
+   }
+  ],
+  "q07_customer_distribution_by_segment": [
+   {
+    "risk_segment": "Low",
+    "customers": 5977,
+    "share_of_customers": 0.498083
+   },
+   {
+    "risk_segment": "Medium",
+    "customers": 3727,
+    "share_of_customers": 0.310583
+   },
+   {
+    "risk_segment": "High",
+    "customers": 2296,
+    "share_of_customers": 0.191333
+   }
+  ],
+  "q08_high_risk_percentage": [
+   {
+    "high_risk_pct": 19.133333,
+    "high_risk_customers": 2296,
+    "scored_customers": 12000
+   }
+  ],
+  "q09_default_concentration_by_segment": [
+   {
+    "risk_segment": "Low",
+    "customers": 5977,
+    "defaults": 539,
+    "share_of_customers": 0.498083,
+    "share_of_defaults": 0.20309,
+    "actual_default_rate": 0.090179,
+    "mean_predicted_pd": 0.0863,
+    "lift": 0.407742,
+    "actual_default_rate_ci_low": 0.083178,
+    "actual_default_rate_ci_high": 0.097707
+   },
+   {
+    "risk_segment": "Medium",
+    "customers": 3727,
+    "defaults": 801,
+    "share_of_customers": 0.310583,
+    "share_of_defaults": 0.301809,
+    "actual_default_rate": 0.214918,
+    "mean_predicted_pd": 0.21412,
+    "lift": 0.971748,
+    "actual_default_rate_ci_low": 0.202027,
+    "actual_default_rate_ci_high": 0.228396
+   },
+   {
+    "risk_segment": "High",
+    "customers": 2296,
+    "defaults": 1314,
+    "share_of_customers": 0.191333,
+    "share_of_defaults": 0.495102,
+    "actual_default_rate": 0.5723,
+    "mean_predicted_pd": 0.572765,
+    "lift": 2.58764,
+    "actual_default_rate_ci_low": 0.551958,
+    "actual_default_rate_ci_high": 0.5924
+   }
+  ],
+  "q10_monitoring_indicator_summary": [
+   {
+    "pillar": "inputs",
+    "indicators": 4,
+    "green": 3,
+    "amber": 1,
+    "red": 0,
+    "data_origin": "holdout_comparison",
+    "run_id": "2026-12-11T04:30:51+00:00"
+   },
+   {
+    "pillar": "performance",
+    "indicators": 7,
+    "green": 7,
+    "amber": 0,
+    "red": 0,
+    "data_origin": "holdout_comparison",
+    "run_id": "2026-12-11T04:30:51+00:00"
+   },
+   {
+    "pillar": "predictions",
+    "indicators": 4,
+    "green": 4,
+    "amber": 0,
+    "red": 0,
+    "data_origin": "holdout_comparison",
+    "run_id": "2026-12-11T04:30:51+00:00"
+   }
+  ],
+  "b01_segment_profile": [
+   {
+    "risk_segment": "Low",
+    "customers": 5977,
+    "mean_predicted_pd": 0.0863,
+    "actual_default_rate": 0.090179,
+    "avg_credit_limit": 210920.194077,
+    "avg_age": 35.511628,
+    "avg_sep_status": -0.423959,
+    "pct_late_in_sep": 1.823657,
+    "avg_months_delinquent": 0.032458,
+    "pct_3plus_late_months": 0.0,
+    "pct_over_limit": 3.162121,
+    "avg_utilisation_sep": 0.374194,
+    "pct_zero_payment_sep": 3.7477
+   },
+   {
+    "risk_segment": "Medium",
+    "customers": 3727,
+    "mean_predicted_pd": 0.21412,
+    "actual_default_rate": 0.214918,
+    "avg_credit_limit": 137541.636705,
+    "avg_age": 35.505232,
+    "avg_sep_status": -0.282801,
+    "pct_late_in_sep": 16.501207,
+    "avg_months_delinquent": 0.52938,
+    "pct_3plus_late_months": 1.95868,
+    "pct_over_limit": 10.303193,
+    "avg_utilisation_sep": 0.406684,
+    "pct_zero_payment_sep": 11.859404
+   },
+   {
+    "risk_segment": "High",
+    "customers": 2296,
+    "mean_predicted_pd": 0.572765,
+    "actual_default_rate": 0.5723,
+    "avg_credit_limit": 101084.494774,
+    "avg_age": 35.879355,
+    "avg_sep_status": 1.439024,
+    "pct_late_in_sep": 84.843206,
+    "avg_months_delinquent": 3.351916,
+    "pct_3plus_late_months": 60.844948,
+    "pct_over_limit": 11.890244,
+    "avg_utilisation_sep": 0.5763,
+    "pct_zero_payment_sep": 32.186411
+   }
+  ],
+  "b02_segment_by_partition": [
+   {
+    "partition": "monitoring",
+    "risk_segment": "Low",
+    "customers": 3013,
+    "share_in_partition": 0.502167,
+    "actual_default_rate": 0.087952
+   },
+   {
+    "partition": "monitoring",
+    "risk_segment": "Medium",
+    "customers": 1810,
+    "share_in_partition": 0.301667,
+    "actual_default_rate": 0.209945
+   },
+   {
+    "partition": "monitoring",
+    "risk_segment": "High",
+    "customers": 1177,
+    "share_in_partition": 0.196167,
+    "actual_default_rate": 0.579439
+   },
+   {
+    "partition": "reference",
+    "risk_segment": "Low",
+    "customers": 2964,
+    "share_in_partition": 0.494,
+    "actual_default_rate": 0.092443
+   },
+   {
+    "partition": "reference",
+    "risk_segment": "Medium",
+    "customers": 1917,
+    "share_in_partition": 0.3195,
+    "actual_default_rate": 0.219614
+   },
+   {
+    "partition": "reference",
+    "risk_segment": "High",
+    "customers": 1119,
+    "share_in_partition": 0.1865,
+    "actual_default_rate": 0.56479
+   }
+  ],
+  "b03_decile_gains": [
+   {
+    "decile": 1,
+    "customers": 1200,
+    "defaults": 830,
+    "actual_default_rate": 0.691667,
+    "mean_predicted_pd": 0.714519,
+    "cum_share_of_customers": 0.1,
+    "cum_share_of_defaults": 0.312735
+   },
+   {
+    "decile": 2,
+    "customers": 1200,
+    "defaults": 520,
+    "actual_default_rate": 0.433333,
+    "mean_predicted_pd": 0.409777,
+    "cum_share_of_customers": 0.2,
+    "cum_share_of_defaults": 0.508666
+   },
+   {
+    "decile": 3,
+    "customers": 1200,
+    "defaults": 331,
+    "actual_default_rate": 0.275833,
+    "mean_predicted_pd": 0.273506,
+    "cum_share_of_customers": 0.3,
+    "cum_share_of_defaults": 0.633384
+   },
+   {
+    "decile": 4,
+    "customers": 1200,
+    "defaults": 224,
+    "actual_default_rate": 0.186667,
+    "mean_predicted_pd": 0.199894,
+    "cum_share_of_customers": 0.4,
+    "cum_share_of_defaults": 0.717784
+   },
+   {
+    "decile": 5,
+    "customers": 1200,
+    "defaults": 208,
+    "actual_default_rate": 0.173333,
+    "mean_predicted_pd": 0.160415,
+    "cum_share_of_customers": 0.5,
+    "cum_share_of_defaults": 0.796157
+   },
+   {
+    "decile": 6,
+    "customers": 1200,
+    "defaults": 175,
+    "actual_default_rate": 0.145833,
+    "mean_predicted_pd": 0.13298,
+    "cum_share_of_customers": 0.6,
+    "cum_share_of_defaults": 0.862095
+   },
+   {
+    "decile": 7,
+    "customers": 1200,
+    "defaults": 133,
+    "actual_default_rate": 0.110833,
+    "mean_predicted_pd": 0.107936,
+    "cum_share_of_customers": 0.7,
+    "cum_share_of_defaults": 0.912208
+   },
+   {
+    "decile": 8,
+    "customers": 1200,
+    "defaults": 103,
+    "actual_default_rate": 0.085833,
+    "mean_predicted_pd": 0.084977,
+    "cum_share_of_customers": 0.8,
+    "cum_share_of_defaults": 0.951017
+   },
+   {
+    "decile": 9,
+    "customers": 1200,
+    "defaults": 80,
+    "actual_default_rate": 0.066667,
+    "mean_predicted_pd": 0.064683,
+    "cum_share_of_customers": 0.9,
+    "cum_share_of_defaults": 0.981161
+   },
+   {
+    "decile": 10,
+    "customers": 1200,
+    "defaults": 50,
+    "actual_default_rate": 0.041667,
+    "mean_predicted_pd": 0.042069,
+    "cum_share_of_customers": 1.0,
+    "cum_share_of_defaults": 1.0
+   }
+  ],
+  "b04_high_risk_vs_rest": [
+   {
+    "grp": "High",
+    "customers": 2296,
+    "actual_default_rate": 0.5723,
+    "avg_credit_limit": 101084.494774,
+    "avg_age": 35.879355,
+    "pct_late_in_sep": 84.843206,
+    "avg_months_delinquent": 3.351916,
+    "pct_over_limit": 11.890244,
+    "avg_utilisation_sep": 0.5763,
+    "pct_zero_payment_sep": 32.186411,
+    "pct_limit_up_to_50k": 47.735192,
+    "pct_age_up_to_25": 17.857143
+   },
+   {
+    "grp": "Not High",
+    "customers": 9704,
+    "actual_default_rate": 0.138087,
+    "avg_credit_limit": 182737.80709,
+    "avg_age": 35.509171,
+    "pct_late_in_sep": 7.460841,
+    "avg_months_delinquent": 0.22331,
+    "pct_over_limit": 5.904782,
+    "avg_utilisation_sep": 0.386672,
+    "pct_zero_payment_sep": 6.863149,
+    "pct_limit_up_to_50k": 20.558533,
+    "pct_age_up_to_25": 11.778648
+   }
+  ],
+  "b05_segment_by_status": [
+   {
+    "september_status": "-2",
+    "risk_segment": "Low",
+    "customers": 702,
+    "share_within_status": 0.642269,
+    "actual_default_rate": 0.092593
+   },
+   {
+    "september_status": "-2",
+    "risk_segment": "Medium",
+    "customers": 380,
+    "share_within_status": 0.347667,
+    "actual_default_rate": 0.252632
+   },
+   {
+    "september_status": "-2",
+    "risk_segment": "High",
+    "customers": 11,
+    "share_within_status": 0.010064,
+    "actual_default_rate": 0.272727
+   },
+   {
+    "september_status": "-1",
+    "risk_segment": "Low",
+    "customers": 1239,
+    "share_within_status": 0.537994,
+    "actual_default_rate": 0.09201
+   },
+   {
+    "september_status": "-1",
+    "risk_segment": "Medium",
+    "customers": 922,
+    "share_within_status": 0.400347,
+    "actual_default_rate": 0.22885
+   },
+   {
+    "september_status": "-1",
+    "risk_segment": "High",
+    "customers": 142,
+    "share_within_status": 0.061659,
+    "actual_default_rate": 0.394366
+   },
+   {
+    "september_status": "0",
+    "risk_segment": "Low",
+    "customers": 3927,
+    "share_within_status": 0.662003,
+    "actual_default_rate": 0.088617
+   },
+   {
+    "september_status": "0",
+    "risk_segment": "Medium",
+    "customers": 1810,
+    "share_within_status": 0.305125,
+    "actual_default_rate": 0.185635
+   },
+   {
+    "september_status": "0",
+    "risk_segment": "High",
+    "customers": 195,
+    "share_within_status": 0.032873,
+    "actual_default_rate": 0.410256
+   },
+   {
+    "september_status": "1",
+    "risk_segment": "Low",
+    "customers": 109,
+    "share_within_status": 0.075537,
+    "actual_default_rate": 0.110092
+   },
+   {
+    "september_status": "1",
+    "risk_segment": "Medium",
+    "customers": 602,
+    "share_within_status": 0.417186,
+    "actual_default_rate": 0.254153
+   },
+   {
+    "september_status": "1",
+    "risk_segment": "High",
+    "customers": 732,
+    "share_within_status": 0.507277,
+    "actual_default_rate": 0.45765
+   },
+   {
+    "september_status": "2",
+    "risk_segment": "Medium",
+    "customers": 13,
+    "share_within_status": 0.012597,
+    "actual_default_rate": 0.384615
+   },
+   {
+    "september_status": "2",
+    "risk_segment": "High",
+    "customers": 1019,
+    "share_within_status": 0.987403,
+    "actual_default_rate": 0.686948
+   },
+   {
+    "september_status": "3+",
+    "risk_segment": "High",
+    "customers": 197,
+    "share_within_status": 1.0,
+    "actual_default_rate": 0.71066
+   }
+  ],
+  "b06_subgroup_context": [
+   {
+    "variable": "EDUCATION_GRP",
+    "grp": "1",
+    "customers": 4247,
+    "pct_high_risk": 13.892159,
+    "actual_default_rate": 0.190487
+   },
+   {
+    "variable": "EDUCATION_GRP",
+    "grp": "2",
+    "customers": 5592,
+    "pct_high_risk": 21.494993,
+    "actual_default_rate": 0.234263
+   },
+   {
+    "variable": "EDUCATION_GRP",
+    "grp": "3",
+    "customers": 1989,
+    "pct_high_risk": 24.836601,
+    "actual_default_rate": 0.261438
+   },
+   {
+    "variable": "EDUCATION_GRP",
+    "grp": "4",
+    "customers": 172,
+    "pct_high_risk": 5.813953,
+    "actual_default_rate": 0.087209
+   },
+   {
+    "variable": "MARRIAGE",
+    "grp": "0",
+    "customers": 17,
+    "pct_high_risk": 23.529412,
+    "actual_default_rate": 0.058824
+   },
+   {
+    "variable": "MARRIAGE",
+    "grp": "1",
+    "customers": 5486,
+    "pct_high_risk": 19.686475,
+    "actual_default_rate": 0.236238
+   },
+   {
+    "variable": "MARRIAGE",
+    "grp": "2",
+    "customers": 6370,
+    "pct_high_risk": 18.602826,
+    "actual_default_rate": 0.208634
+   },
+   {
+    "variable": "MARRIAGE",
+    "grp": "3",
+    "customers": 127,
+    "pct_high_risk": 21.259843,
+    "actual_default_rate": 0.220472
+   },
+   {
+    "variable": "SEX",
+    "grp": "1",
+    "customers": 4709,
+    "pct_high_risk": 20.853684,
+    "actual_default_rate": 0.237842
+   },
+   {
+    "variable": "SEX",
+    "grp": "2",
+    "customers": 7291,
+    "pct_high_risk": 18.022219,
+    "actual_default_rate": 0.210396
+   }
+  ]
+ },
+ "segment_medians": [
+  {
+   "risk_segment": "Low",
+   "median_limit_bal": 190000.0,
+   "median_age": 34.0,
+   "median_months_delinquent": 0.0,
+   "median_utilisation_sep": 0.24
+  },
+  {
+   "risk_segment": "Medium",
+   "median_limit_bal": 100000.0,
+   "median_age": 34.0,
+   "median_months_delinquent": 0.0,
+   "median_utilisation_sep": 0.1324
+  },
+  {
+   "risk_segment": "High",
+   "median_limit_bal": 60000.0,
+   "median_age": 34.0,
+   "median_months_delinquent": 3.0,
+   "median_utilisation_sep": 0.6442
+  }
+ ]
+}

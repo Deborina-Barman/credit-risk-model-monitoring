@@ -1,0 +1,26 @@
+{
+  "selected": "xgb_unw_d3",
+  "paired_xgb_minus_lr": {
+    "d_roc_auc": 0.005126118234445154,
+    "d_roc_auc_sd": 0.003916044592584536,
+    "d_pr_auc": 0.006384122342863896,
+    "d_pr_auc_sd": 0.015305768342967555,
+    "d_ks": 0.005009570622640657,
+    "d_ks_sd": 0.005606867522902202,
+    "d_brier": -0.0013283657583084806,
+    "d_brier_sd": 0.0007638283092818368
+  },
+  "checks": {
+    "auc_gain_ge_0.005": true,
+    "auc_gain_gt_1_paired_sd": true,
+    "pr_auc_not_worse": true,
+    "ks_not_worse": true,
+    "brier_not_worse": true
+  },
+  "best_lr": "lr_cat_unw_C0.1",
+  "best_xgb": "xgb_unw_d3",
+  "duplicates_in_development": {
+    "extra_rows": 24,
+    "rows_involved": 46
+  }
+}

@@ -1,0 +1,30 @@
+# Monitoring thresholds: indicative internal limits, NOT regulatory rules.
+# Fixed BEFORE partition C was scored. Performance bands reflect sampling noise measured on B only
+# (bootstrap SE at n=6,000: AUC ~0.007, KS ~0.014, PR-AUC ~0.015; difference of two samples ~ sqrt(2) x SE).
+# Bands for AUC/default-rate/precision/recall follow the Stage 2 proposal; the KS and PR-AUC bands are wider
+# because their B-based noise is larger. Nothing here may be tuned using C.
+data_origin: holdout_comparison
+labelling: "Partition C is a RANDOM HOLDOUT of the same 2005 snapshot, not a later production period. No chronological or production drift can be inferred."
+min_monitoring_rows: 1000
+psi:
+  n_bins: 10
+  max_discrete_levels: 15
+  min_category_share: 0.01
+  epsilon: 0.0001
+  amber: 0.10
+  red: 0.25
+data_quality:
+  missing_rate_increase_pp: {amber: 1.0, red: 5.0}
+  unseen_category_share: {amber: 0.0001, red: 0.01}
+  out_of_range_share: {amber: 0.01, red: 0.05}
+prediction:
+  mean_pd_relative_change: {amber: 0.10, red: 0.25}
+  high_risk_share_change_pp: {amber: 2.0, red: 5.0}
+performance:
+  roc_auc_drop: {amber: 0.03, red: 0.05}
+  ks_drop: {amber: 0.04, red: 0.06}
+  pr_auc_drop: {amber: 0.04, red: 0.06}
+  brier_increase: {amber: 0.01, red: 0.02}
+  precision_drop: {amber: 0.05, red: 0.10}
+  recall_drop: {amber: 0.05, red: 0.10}
+  default_rate_change_pp: {amber: 2.0, red: 4.0}

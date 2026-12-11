@@ -1,0 +1,28 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+
+# Raw data
+data/raw/*
+!data/raw/.gitkeep
+
+# Database
+*.db
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db

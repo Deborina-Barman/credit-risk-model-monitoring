@@ -1,0 +1,99 @@
+{
+ "run_utc": "2026-12-11T09:34:27+00:00",
+ "tests": {
+  "passed": 74,
+  "failed": 0,
+  "total": 74,
+  "summary_line": "74 passed, 3 warnings in 11.55s"
+ },
+ "checks": [
+  {
+   "check": "full pytest suite passes",
+   "passed": true,
+   "detail": "74 passed, 3 warnings in 11.55s"
+  },
+  {
+   "check": "72 required project files present",
+   "passed": true,
+   "detail": "all present"
+  },
+  {
+   "check": "xgb model artifact SHA-256 equals its scorecard",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "lr model artifact SHA-256 equals its scorecard",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "raw dataset SHA-256 equals config",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PSI baseline built from the current reference predictions",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "frozen reference ROC-AUC reproduced from saved predictions",
+   "passed": true,
+   "detail": "0.777560"
+  },
+  {
+   "check": "monitoring thresholds unchanged since scoring C",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "cleaned dataset is 30,000 x 29; partitions 18,000/6,000/6,000",
+   "passed": true,
+   "detail": "(30000, 29)"
+  },
+  {
+   "check": "split reproduces exactly from raw data and seed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "cleaned dataset reproduces exactly from raw data",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "holdout C scores reproduce from the frozen model",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "SQLite database passes all integrity checks",
+   "passed": true,
+   "detail": "10 checks"
+  },
+  {
+   "check": "Stages 1-6 files identical to the Stage 6 backup (103 files compared)",
+   "passed": true,
+   "detail": "none changed"
+  },
+  {
+   "check": "no secrets or credentials found in text files",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "check": "README contains all required sections",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "documented test count equals the actual count",
+   "passed": true,
+   "detail": "documented [74] vs actual 74"
+  }
+ ],
+ "changed_vs_stage6_backup": [],
+ "all_checks_passed": true,
+ "python": "3.12.3"
+}

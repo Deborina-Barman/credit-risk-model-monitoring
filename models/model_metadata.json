@@ -1,0 +1,118 @@
+{
+  "model_version": "1.0",
+  "selected_model": "xgb_unw_d3",
+  "selected_family": "xgb",
+  "artifact": "models/xgb_v1.0.joblib",
+  "comparison_artifact": "models/lr_v1.0.joblib",
+  "spec": {
+    "family": "xgb",
+    "weighting": "none",
+    "pay_encoding": "ordinal",
+    "C": 1.0,
+    "max_depth": 3,
+    "drop_pay0": false,
+    "engineered": true,
+    "include_sex_marriage": false,
+    "education_grouping": "merge_to_others",
+    "drop_dup_extras_in_train": false,
+    "name": "xgb_unw_d3"
+  },
+  "input_columns_required": [
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "model_features_used": [
+    "LIMIT_BAL",
+    "AGE",
+    "EDUCATION_CAT",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6",
+    "N_MONTHS_DELINQ",
+    "MAX_DELAY",
+    "UTIL_SEP",
+    "OVER_LIMIT",
+    "PAY_RATIO_SEP"
+  ],
+  "excluded_from_primary_model": [
+    "SEX",
+    "MARRIAGE"
+  ],
+  "decision_threshold": {
+    "f1_optimal": 0.275302916765213,
+    "ks_optimal": 0.2258078455924987
+  },
+  "threshold_rule": "F1-optimal on pooled development out-of-fold scores",
+  "risk_segment_cutoffs": {
+    "low_medium": 0.1459344923496246,
+    "medium_high": 0.33225541710853573
+  },
+  "segment_rule": "50th and 80th percentile of development out-of-fold scores (rank-based tiers)",
+  "cv": {
+    "folds": 5,
+    "scheme": "StratifiedGroupKFold (feature-identical groups kept together)",
+    "seed": 42
+  },
+  "cv_summary": {
+    "roc_auc_mean": 0.7856344689451229,
+    "roc_auc_sd": 0.004798339100666887,
+    "pr_auc_mean": 0.5589404853217373,
+    "ks_mean": 0.4322720961676955,
+    "brier_mean": 0.13325660115242813,
+    "mean_predicted": 0.22083864101710626,
+    "observed_rate": 0.2212222222222222,
+    "cal_slope": 0.9793252856960899,
+    "cal_intercept": -0.01933116172078266,
+    "ece": 0.007563124240841719,
+    "brier_skill": 0.22652476956790912
+  },
+  "trained_on": {
+    "partition": "development",
+    "rows": 18000,
+    "ids_sha256": "35ba2fa78ca2508b81aed935897a4e759dc97e92b16c14c7342ef2944f355169"
+  },
+  "reference_and_monitoring_partitions_used": false,
+  "raw_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "created_utc": "2026-12-10T15:20:45+00:00",
+  "versions": {
+    "python": "3.12.3",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1"
+  }
+}
